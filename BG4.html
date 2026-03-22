@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #070b20;
+    --navy: #0d1b4b;
+    --royal: #1a3a8f;
+    --bright: #2563eb;
+    --sky: #3b82f6;
+    --light: #93c5fd;
+    --pale: #dbeafe;
+    --gold: #f0c060;
+    --goldl: #fde68a;
+    --gb: rgba(255,255,255,0.18);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Montserrat',sans-serif;
+    background:var(--deep);
+    width:100vw; height:100vh; overflow:hidden;
+  }
+
+  #scene {
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse at 25% 35%, rgba(26,58,143,.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 75% 65%, rgba(37,99,235,.14) 0%, transparent 55%),
+      #070b20;
+  }
+  #scene::after {
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 60% 40%, rgba(59,130,246,.09) 0%, transparent 60%);
+    animation:pulse 7s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { from{opacity:.4;transform:scale(1)} to{opacity:1;transform:scale(1.08)} }
+
+  #px { position:fixed; inset:0; pointer-events:none; z-index:1; }
+  .pt {
+    position:absolute; border-radius:50%;
+    animation:rise linear infinite; opacity:0;
+  }
+  @keyframes rise {
+    0%  { transform:translateY(110vh) scale(0); opacity:0; }
+    10% { opacity:.9; }
+    90% { opacity:.4; }
+    100%{ transform:translateY(-10vh) scale(1.2); opacity:0; }
+  }
+  .st {
+    position:absolute; background:#fff; border-radius:50%;
+    animation:twk ease-in-out infinite;
+  }
+  @keyframes twk { 0%,100%{opacity:.12;transform:scale(1)} 50%{opacity:.85;transform:scale(1.5)} }
+  .fh { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .fh span {
+    position:absolute; bottom:-20px;
+    animation:fhRise linear infinite; opacity:0;
+  }
+  @keyframes fhRise { 0%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-100vh) scale(.4) rotate(30deg);opacity:0} }
+
+  #wrap {
+    position:relative; width:100vw; height:100vh; z-index:2;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .slide {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .75s ease;
+  }
+  .slide.on  { opacity:1; pointer-events:all; }
+  .slide.off { opacity:0; transition:opacity .4s ease; }
+
+  .card {
+    position:relative;
+    overflow:hidden;
+    width:min(540px,88vw);
+    max-height:82vh;
+    overflow-y:auto;
+    border-radius:26px;
+    border:1px solid var(--gb);
+    padding:46px 50px 52px;
+    text-align:center;
+    scrollbar-width:none;
+  }
+  .card::-webkit-scrollbar { display:none; }
+
+  .photo {
+    position:absolute; inset:0; z-index:0;
+    background-size:cover; background-position:center; background-repeat:no-repeat;
+    filter:brightness(.55) saturate(1.4);
+    transition:transform 9s ease, filter .5s ease;
+    transform:scale(1.04);
+  }
+  .slide.on .photo { transform:scale(1.11); }
+
+  .over {
+    position:absolute; inset:0; z-index:1; border-radius:inherit;
+    background:linear-gradient(155deg,
+      rgba(7,11,32,.32) 0%,
+      rgba(13,27,75,.22) 50%,
+      rgba(7,11,32,.38) 100%
+    );
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);
+  }
+  @keyframes cardGlow {
+    0%,100%{ box-shadow:0 0 22px rgba(37,99,235,.28), 0 4px 40px rgba(0,0,0,.55); }
+    50%    { box-shadow:0 0 55px rgba(37,99,235,.58), 0 0 100px rgba(37,99,235,.18), 0 4px 40px rgba(0,0,0,.55); }
+  }
+  .card { animation:cardGlow 3s ease-in-out infinite; }
+
+  .txt { position:relative; z-index:2; }
+
+  .upbtn {
+    position:relative; z-index:3;
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:20px;
+    background:rgba(37,99,235,.72);
+    color:rgba(255,255,255,.9);
+    border:1px solid rgba(255,255,255,.28);
+    padding:9px 22px; border-radius:30px;
+    font-family:'Montserrat',sans-serif; font-size:11.5px; letter-spacing:1.5px;
+    cursor:pointer; backdrop-filter:blur(8px);
+    transition:all .3s;
+  }
+  .upbtn:hover { background:rgba(37,99,235,1); transform:translateY(-2px); box-shadow:0 6px 18px rgba(37,99,235,.5); }
+  .upinput { display:none; }
+
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-22px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes zoomIn   { from{opacity:0;transform:scale(.65)} to{opacity:1;transform:scale(1)} }
+  @keyframes goldShimmer {
+    0%,100%{ text-shadow:0 0 16px rgba(240,192,96,.5),0 0 36px rgba(240,192,96,.2); }
+    50%    { text-shadow:0 0 38px rgba(240,192,96,.9),0 0 72px rgba(240,192,96,.5),0 0 110px rgba(59,130,246,.3); }
+  }
+  @keyframes beat { 0%,100%{transform:scale(1)} 25%{transform:scale(1.18)} 75%{transform:scale(1.1)} }
+  @keyframes spin6 { 0%,100%{transform:rotate(0) translateY(0)} 25%{transform:rotate(5deg) translateY(-8px)} 75%{transform:rotate(-5deg) translateY(8px)} }
+
+  .t-big {
+    font-family:'Playfair Display',serif; font-weight:900;
+    font-size:clamp(34px,6.5vw,68px); color:var(--gold); line-height:1.1;
+    animation:goldShimmer 3s ease-in-out infinite, fadeDown 1s ease both;
+  }
+  .t-sub {
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(20px,3.2vw,36px); color:var(--light);
+    animation:fadeUp 1s ease .4s both; margin-top:8px;
+  }
+  .t-ital {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(16px,2.5vw,28px); color:#fff;
+    animation:fadeUp 1s ease .7s both;
+  }
+  .t-body {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(16px,2vw,23px); color:rgba(255,255,255,.93); line-height:1.85;
+    animation:fadeUp 1s ease .8s both;
+  }
+  .t-quote {
+    font-family:'Playfair Display',serif; font-style:italic;
+    font-size:clamp(15px,2.1vw,24px); color:var(--goldl); line-height:1.72;
+    animation:fadeUp 1s ease .5s both;
+  }
+  .t-emoji {
+    font-size:clamp(32px,5.5vw,58px); display:block; margin-bottom:14px;
+    animation:beat 1.6s ease-in-out infinite, zoomIn .8s ease both;
+  }
+  .t-orn {
+    font-size:26px; color:var(--gold); opacity:.85; display:inline-block;
+    margin-bottom:8px; animation:spin6 6s ease-in-out infinite;
+  }
+  .t-stars {
+    font-size:22px; color:var(--gold); letter-spacing:6px;
+    text-shadow:0 0 16px rgba(240,192,96,.8);
+    animation:fadeUp 1s ease .6s both;
+  }
+  .divdr {
+    width:108px; height:2px; margin:14px auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    animation:fadeUp 1s ease .7s both;
+  }
+  .dmrow {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:14px auto; animation:fadeUp 1s ease .7s both;
+  }
+  .dmrow::before { content:''; flex:1; max-width:68px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+  .dmrow::after  { content:''; flex:1; max-width:68px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); }
+  .dm { width:7px; height:7px; background:var(--gold); transform:rotate(45deg); }
+  .ribbon {
+    display:inline-block; background:linear-gradient(135deg,var(--royal),var(--bright));
+    color:#fff; padding:7px 34px;
+    font-family:'Montserrat',sans-serif; font-size:10.5px; letter-spacing:3.5px; text-transform:uppercase;
+    clip-path:polygon(8px 0%,calc(100% - 8px) 0%,100% 50%,calc(100% - 8px) 100%,8px 100%,0% 50%);
+    margin:12px auto; animation:fadeUp 1s ease .3s both;
+  }
+  .li {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(14px,1.8vw,20px); color:rgba(255,255,255,.9);
+    text-align:left; padding:7px 0 7px 26px; position:relative; line-height:1.5;
+  }
+  .li::before { content:'✦'; position:absolute; left:0; top:10px; color:var(--gold); font-size:11px; }
+
+  #prog {
+    position:fixed; top:17px; left:50%; transform:translateX(-50%);
+    z-index:100; display:flex; gap:7px; flex-wrap:wrap; justify-content:center; max-width:90vw;
+  }
+  .pd { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.2); transition:all .4s; cursor:pointer; }
+  .pd.on   { background:var(--gold); transform:scale(1.6); box-shadow:0 0 10px var(--gold); }
+  .pd.done { background:var(--sky); }
+
+  #navBtn {
+    position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
+    z-index:100;
+    background:linear-gradient(135deg,var(--royal),var(--bright));
+    color:#fff; border:none;
+    padding:14px 46px; border-radius:50px;
+    font-family:'Montserrat',sans-serif; font-size:13.5px; font-weight:600; letter-spacing:2.5px;
+    cursor:pointer; text-transform:uppercase;
+    box-shadow:0 8px 28px rgba(37,99,235,.55);
+    transition:all .3s;
+  }
+  #navBtn:hover { transform:translateX(-50%) translateY(-4px); box-shadow:0 14px 38px rgba(37,99,235,.75); }
+  #counter {
+    position:fixed; bottom:90px; left:50%; transform:translateX(-50%);
+    z-index:100; font-family:'Montserrat',sans-serif; font-size:11px;
+    color:rgba(255,255,255,.38); letter-spacing:2.5px;
+  }
+
+  .cf {
+    position:fixed; top:-12px; pointer-events:none; z-index:200; border-radius:2px;
+    animation:cfFall linear forwards;
+  }
+  @keyframes cfFall { 0%{transform:translateY(-10px) rotate(0);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+  /* ── SLIDESHOW (card 21) ── */
+  .ssWrap { position:absolute; inset:0; overflow:hidden; border-radius:inherit; z-index:0; }
+  .ssSlide {
+    position:absolute; inset:0;
+    background-size:cover; background-position:center;
+    opacity:0; transition:opacity 1.3s ease;
+  }
+  .ssSlide.on { opacity:1; }
+  .ssOv {
+    position:absolute; inset:0;
+    background:linear-gradient(to top,rgba(7,11,32,.88) 0%,rgba(7,11,32,.15) 70%);
+  }
+  .ssBtn {
+    background:rgba(37,99,235,.75); border:1px solid rgba(255,255,255,.28);
+    color:#fff; padding:10px 26px; border-radius:28px;
+    font-family:'Montserrat',sans-serif; font-size:12.5px;
+    cursor:pointer; backdrop-filter:blur(8px); transition:all .3s;
+  }
+  .ssBtn:hover { background:rgba(37,99,235,1); transform:scale(1.05); }
+  .ssThumb {
+    width:68px; height:52px; background-size:cover; background-position:center;
+    border-radius:7px; border:2px solid rgba(59,130,246,.45);
+    box-shadow:0 0 9px rgba(59,130,246,.3); cursor:pointer; transition:transform .2s;
+  }
+  .ssThumb:hover { transform:scale(1.1); border-color:var(--gold); }
+
+  /* ── PHOTO CONFIG NOTICE ── */
+  .config-notice {
+    background: rgba(37,99,235,.15);
+    border: 1px solid rgba(37,99,235,.4);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-family:'Montserrat',sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,.7);
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  @media(max-width:520px){
+    .card { padding:28px 20px 34px; }
+    #navBtn { padding:12px 30px; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="scene"></div>
+<div id="px"></div>
+<div class="fh" id="fh"></div>
+<div id="prog"></div>
+<div id="counter">1 / 21</div>
+
+<div id="wrap">
+
+  <!-- CARD 1 -->
+  <div class="slide on" id="s1">
+    <div class="card">
+      <div class="photo" id="p1" style="background-image: url('1.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">✨👑✨</span>
+        <span class="t-orn">❋</span>
+        <h1 class="t-big">Happy Birthday</h1>
+        <div class="divdr"></div>
+        <p class="t-sub">To My Most Beautiful Soul</p>
+        <div class="dmrow"><div class="dm"></div></div>
+        <p class="t-body" style="font-size:clamp(11px,1.5vw,15px);color:rgba(255,255,255,.5);letter-spacing:3px;margin-top:10px;">T O D A Y &nbsp; I S &nbsp; A L L &nbsp; A B O U T &nbsp; Y O U</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="slide" id="s2">
+    <div class="card">
+      <div class="photo" id="p2" style="background-image: url('2.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🎂🎉🎂</span>
+        <div class="ribbon">A Very Special Day</div>
+        <h2 class="t-big" style="font-size:clamp(28px,5vw,58px)">It's Your Day!</h2>
+        <div class="divdr"></div>
+        <p class="t-body">The stars aligned, the universe smiled,<br>and the world became a better place<br>the day you were born.</p>
+        <div class="dmrow"><div class="dm"></div></div>
+        <p class="t-ital" style="color:var(--goldl)">Let the celebrations begin! 🥂</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="slide" id="s3">
+    <div class="card">
+      <div class="photo" id="p3" style="background-image: url('S3.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">💎🌟💎</span>
+        <h2 class="t-big" style="font-size:clamp(24px,4.5vw,52px)">You Are Priceless</h2>
+        <div class="divdr"></div>
+        <p class="t-quote">"Like a rare gem that only gets more<br>beautiful with time —<br>that is you, my dearest friend."</p>
+        <div class="t-stars" style="margin:14px 0">★ ★ ★ ★ ★</div>
+        <p class="t-body" style="font-size:clamp(14px,1.8vw,19px)">Worth more than every diamond,<br>every star, every treasure in this universe.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="slide" id="s4">
+    <div class="card">
+      <div class="photo" id="p4" style="background-image: url('S4.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">👭💙👭</span>
+        <div class="ribbon">Our Beautiful Bond</div>
+        <h2 class="t-big" style="font-size:clamp(22px,4vw,46px)">Best Friends Forever</h2>
+        <div class="divdr"></div>
+        <p class="t-body">In this entire world, I got so lucky<br>to call you my best friend.<br>You are not just a friend —<br>you are my chosen family,<br>my safe place, my forever person.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5 -->
+  <div class="slide" id="s5">
+    <div class="card">
+      <div class="photo" id="p5" style="background-image: url('S5.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌺✨🌺</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,42px)">What Makes You Amazing</h2>
+        <div class="divdr"></div>
+        <div style="margin-top:8px">
+          <p class="li">Your smile that lights up every room ☀️</p>
+          <p class="li">Your heart that loves without limits 💙</p>
+          <p class="li">Your laughter that heals every wound 😄</p>
+          <p class="li">Your strength that inspires everyone 💪</p>
+          <p class="li">Your kindness that touches every soul 🌸</p>
+          <p class="li">Your beauty — inside and out 🌟</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6 -->
+  <div class="slide" id="s6">
+    <div class="card">
+      <div class="photo" id="p6" style="background-image: url('S6.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌠💫🌠</span>
+        <h2 class="t-big" style="font-size:clamp(22px,4vw,48px)">My Wishes For You</h2>
+        <div class="divdr"></div>
+        <p class="t-body">I wish you a year filled with<br><span style="color:var(--gold)">endless joy</span>, beautiful moments,<br><span style="color:var(--light)">magical surprises</span>, and all the<br>love your heart can hold.<br><br>May every dream you have<br>turn into your reality! 🌟</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 7 -->
+  <div class="slide" id="s7">
+    <div class="card">
+      <div class="photo" id="p7" style="background-image: url('S7.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">💌💙💌</span>
+        <div class="ribbon">A Letter From My Heart</div>
+        <div class="divdr"></div>
+        <p class="t-quote" style="font-size:clamp(14px,2vw,22px)">Dear Best Friend,<br><br>On your birthday, I want you to know<br>that having you in my life is the<br>greatest gift I have ever received.<br>You make every ordinary day<br>feel extraordinary.</p>
+        <div class="dmrow"><div class="dm"></div></div>
+        <p class="t-ital" style="color:var(--goldl)">Forever yours 💙</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 8 -->
+  <div class="slide" id="s8">
+    <div class="card">
+      <div class="photo" id="p8" style="background-image: url('S8.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">👑🎀👑</span>
+        <h2 class="t-big">Birthday Queen</h2>
+        <div class="divdr"></div>
+        <p class="t-body">Today you rule the world!<br>Every princess in every fairytale<br>has nothing on you.<br><br>You are the queen of your own story —<br>fierce, elegant, unstoppable,<br>and absolutely breathtaking. 👸</p>
+        <div class="t-stars" style="margin-top:14px">♛ ♛ ♛ ♛ ♛</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 9 -->
+  <div class="slide" id="s9">
+    <div class="card">
+      <div class="photo" id="p9" style="background-image: url('S9.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">📸🌙📸</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">Our Beautiful Memories</h2>
+        <div class="divdr"></div>
+        <p class="t-body">Every laugh we shared,<br>every secret we kept,<br>every adventure we lived,<br>every tear we dried together —<br><br>These memories are painted<br>in <span style="color:var(--gold)">gold</span> in my heart, forever. 🌟</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 10 -->
+  <div class="slide" id="s10">
+    <div class="card">
+      <div class="photo" id="p10" style="background-image: url('S10.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌸💙🌸</span>
+        <div class="ribbon">Always Remember</div>
+        <h2 class="t-big" style="font-size:clamp(22px,4vw,50px)">You Are Enough</h2>
+        <div class="divdr"></div>
+        <p class="t-quote">"You are enough — more than enough.<br>You are magic, you are power,<br>you are a universe in yourself.<br>Never forget how<br>extraordinary you truly are."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 11 -->
+  <div class="slide" id="s11">
+    <div class="card">
+      <div class="photo" id="p11" style="background-image: url('S11.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🙏✨🙏</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">Birthday Blessings</h2>
+        <div class="divdr"></div>
+        <p class="t-body">May the universe shower you with<br>blessings beyond your imagination.<br>May every door you knock open with joy,<br>may every path you walk bloom with flowers,<br>may every night you rest fill with<br>beautiful peaceful dreams. 🌙</p>
+        <div class="dmrow"><div class="dm"></div></div>
+        <p class="t-ital">Heaven sent, truly blessed 🌟</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 12 -->
+  <div class="slide" id="s12">
+    <div class="card">
+      <div class="photo" id="p12" style="background-image: url('S12.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌊💙🌊</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">Promise of Forever</h2>
+        <div class="divdr"></div>
+        <p class="t-body">No matter where life takes us,<br>no matter how far the roads may go,<br>I promise to always be your<br>number one cheerleader,<br>your midnight call,<br>your unconditional support.<br><br>That is the promise of a best friend. 💙</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 13 -->
+  <div class="slide" id="s13">
+    <div class="card">
+      <div class="photo" id="p13" style="background-image: url('S3.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">⭐🌟⭐</span>
+        <div class="ribbon">Keep Shining</div>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,46px)">Shine On, Superstar!</h2>
+        <div class="divdr"></div>
+        <p class="t-quote">"The world needs your light.<br>Never dim it for anyone.<br>You were born to shine so bright<br>that even the stars<br>look up to you."</p>
+        <div class="t-stars" style="margin-top:12px">✦ ✦ ✦ ✦ ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 14 -->
+  <div class="slide" id="s14">
+    <div class="card">
+      <div class="photo" id="p14" style="background-image: url('2.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌊💙🐚</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">An Ocean of Love</h2>
+        <div class="divdr"></div>
+        <p class="t-body">My love for you is like the ocean —<br>vast, deep, endless, and timeless.<br>No words can fully describe<br>how much you mean to me.<br><br>On your birthday, I give you my<br>whole heart, wrapped in blue skies<br>and golden wishes. 💙✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 15 -->
+  <div class="slide" id="s15">
+    <div class="card">
+      <div class="photo" id="p15" style="background-image: url('1.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌙✨🌙</span>
+        <div class="ribbon">This Year Is Yours</div>
+        <h2 class="t-big" style="font-size:clamp(18px,3.5vw,40px)">May All Dreams Come True</h2>
+        <div class="divdr"></div>
+        <div style="margin-top:8px">
+          <p class="li">Success in everything you pursue 🚀</p>
+          <p class="li">Health, happiness & peace always 🌿</p>
+          <p class="li">Love that grows deeper each day 💙</p>
+          <p class="li">Laughter that never fades 😊</p>
+          <p class="li">Adventures that take your breath away 🌏</p>
+          <p class="li">A life more beautiful than any dream ✨</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 16 -->
+  <div class="slide" id="s16">
+    <div class="card">
+      <div class="photo" id="p16" style="background-image: url('S8.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🎁💙🎁</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">You Deserve The World</h2>
+        <div class="divdr"></div>
+        <p class="t-body">You have given so much love,<br>so much care, so much beauty<br>to everyone around you.<br><br>Today and every day, remember:<br>You deserve every beautiful thing<br>life has to offer.<br>You deserve <span style="color:var(--gold)">the absolute world.</span> 🌍💙</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 17 -->
+  <div class="slide" id="s17">
+    <div class="card">
+      <div class="photo" id="p17" style="background-image: url('S7.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🙌💫🙌</span>
+        <div class="ribbon">From The Bottom of My Heart</div>
+        <h2 class="t-big" style="font-size:clamp(18px,3.5vw,42px)">So Grateful For You</h2>
+        <div class="divdr"></div>
+        <p class="t-quote">"Thank you for being my<br>sunshine on cloudy days,<br>my anchor in every storm,<br>my laugh in every silence,<br>my home wherever I go.<br>You are everything, truly."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 18 -->
+  <div class="slide" id="s18">
+    <div class="card">
+      <div class="photo" id="p18" style="background-image: url('1.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🌌💙🌌</span>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">The Universe Loves You</h2>
+        <div class="divdr"></div>
+        <p class="t-body">Every star in the sky,<br>every wave in the ocean,<br>every breeze in the night —<br>they all carry a message:<br><br><span style="color:var(--gold);font-family:'Dancing Script',cursive;font-size:1.3em">"You are deeply, endlessly loved."</span><br><br>Happy Birthday, dear soul. 🌟</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 19 -->
+  <div class="slide" id="s19">
+    <div class="card">
+      <div class="photo" id="p19" style="background-image: url('2.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">🕯️🎂🕯️</span>
+        <div class="ribbon">Close Your Eyes…</div>
+        <h2 class="t-big" style="font-size:clamp(24px,4.5vw,52px)">Make a Wish!</h2>
+        <div class="divdr"></div>
+        <p class="t-body">Take a deep breath. Close your eyes.<br>Feel the magic of this moment.<br><br>Now blow out the candles<br>and let your biggest, most beautiful,<br>most audacious wish<br>take flight into the universe! ✨🌠</p>
+        <div class="dmrow"><div class="dm"></div></div>
+        <p class="t-ital" style="color:var(--goldl)">Your wish is the universe's command 🌟</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 20 -->
+  <div class="slide" id="s20">
+    <div class="card">
+      <div class="photo" id="p20" style="background-image: url('S5.jpg.jpeg');"></div><div class="over"></div>
+      <div class="txt">
+        <span class="t-emoji">💙🌹💙</span>
+        <div class="ribbon">With All My Love</div>
+        <h2 class="t-big" style="font-size:clamp(20px,3.8vw,44px)">To My Forever Friend</h2>
+        <div class="divdr"></div>
+        <p class="t-quote">"You are the poem I never<br>knew how to write,<br>the song that plays in my heart,<br>the colour blue on my favourite days.<br>Happy Birthday, my love."</p>
+        <div class="dmrow"><div class="dm"></div></div>
+        <p class="t-sub" style="color:var(--gold)">One last surprise awaits… 💙</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 21 — SLIDESHOW -->
+  <div class="slide" id="s21">
+    <div id="ssCanvas" style="position:absolute;inset:0;overflow:hidden;border-radius:0;">
+      <div id="ssSlides"></div>
+    </div>
+
+    <div style="position:relative;z-index:10;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 20px;">
+
+      <div style="text-align:center">
+        <p style="font-family:'Dancing Script',cursive;font-size:clamp(20px,3.2vw,34px);color:var(--gold);text-shadow:0 0 28px rgba(240,192,96,.7)">Our Beautiful Journey 💙</p>
+        <div class="divdr"></div>
+      </div>
+
+      <!-- Upload UI (shown when no pre-loaded photos OR user wants to add more) -->
+      <div id="ssUpload" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div id="ssGrid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px"></div>
+        <p id="ssHint" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:rgba(255,255,255,.7);text-align:center">Add up to 10 photos for your slideshow 📸</p>
+        <label class="ssBtn" style="cursor:pointer">📷 Choose Photos<input type="file" id="ssIn" accept="image/*" multiple style="display:none" onchange="loadSS(this)"></label>
+        <button class="ssBtn" id="ssPlayBtn" style="display:none;background:linear-gradient(135deg,var(--royal),var(--bright));padding:12px 36px;font-size:14px" onclick="startSS()">▶ Play Slideshow</button>
+      </div>
+
+      <div id="ssCtrl" style="display:none;flex-direction:column;align-items:center;gap:12px">
+        <p id="ssCap" style="font-family:'Dancing Script',cursive;font-size:clamp(18px,2.8vw,30px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.8);text-align:center">💙 Forever Memories 💙</p>
+        <div id="ssCnt" style="font-family:'Montserrat',sans-serif;font-size:11px;color:rgba(255,255,255,.38);letter-spacing:3px">1 / 10</div>
+        <div style="display:flex;gap:12px">
+          <button class="ssBtn" onclick="ssPrev()">◀ Prev</button>
+          <button class="ssBtn" id="ssPauseBtn" onclick="ssToggle()">⏸ Pause</button>
+          <button class="ssBtn" onclick="ssNext()">Next ▶</button>
+        </div>
+        <button class="ssBtn" onclick="resetSS()" style="font-size:11px;opacity:.6;padding:6px 18px;margin-top:4px">+ Change Photos</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<button id="navBtn" onclick="next()">TAP TO BEGIN ✨</button>
+
+<script>
+/* ════════════════════════════════════════════════════════
+   ★  PHOTO CONFIGURATION  ★
+   Add your slideshow photo filenames below.
+   Put all your photos in the SAME folder as this HTML file,
+   then list them here (up to 10).
+
+   Example:
+     'photo1.jpg',
+     'birthday_pic.png',
+     'memories.jpeg'
+
+   Leave the array empty [] to use the manual upload button instead.
+════════════════════════════════════════════════════════ */
+const MY_SLIDESHOW_PHOTOS = [
+   '1.jpg.jpeg',   
+   '1.jpg.jpeg',
+   'S3.jpg.jpeg',
+   'S4.jpg.jpeg',
+   'S5.jpg.jpeg',
+   'S6.jpg.jpeg',
+   'S7.jpg.jpeg',
+   'S8.jpg.jpeg',
+   'S9.jpg.jpeg',
+   'S10.jpg.jpeg',
+];
+
+/* ════════════════════════════════════════════════════════
+   END OF CONFIGURATION — do not edit below this line
+════════════════════════════════════════════════════════ */
+
+// ── STARS & PARTICLES ──
+const pEl=document.getElementById('px');
+const cols=['#3b82f6','#93c5fd','#dbeafe','#f0c060','#fde68a','#fff'];
+for(let i=0;i<90;i++){
+  const s=document.createElement('div'); s.className='st';
+  const z=Math.random()*3+1;
+  s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*4}s`;
+  pEl.appendChild(s);
+}
+setInterval(()=>{
+  const p=document.createElement('div'); p.className='pt';
+  const z=Math.random()*7+3;
+  p.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*3}s`;
+  pEl.appendChild(p); setTimeout(()=>p.remove(),14000);
+},460);
+
+// ── FLOATING HEARTS ──
+const fhEl=document.getElementById('fh');
+const hE=['💙','✨','⭐','💫','🌟','❄️','💎','🦋','🌸'];
+setInterval(()=>{
+  const h=document.createElement('span');
+  h.textContent=hE[Math.floor(Math.random()*hE.length)];
+  h.style.cssText=`left:${Math.random()*100}%;font-size:${Math.random()*14+10}px;animation-duration:${Math.random()*5+5}s;animation-delay:${Math.random()*2}s`;
+  fhEl.appendChild(h); setTimeout(()=>h.remove(),12000);
+},1900);
+
+// ── NAVIGATION ──
+const T=21; let c=1, busy=false;
+const prog=document.getElementById('prog');
+for(let i=1;i<=T;i++){
+  const d=document.createElement('div'); d.className='pd'+(i===1?' on':'');
+  d.title=i===21?'Slideshow':`Card ${i}`; d.onclick=()=>go(i);
+  prog.appendChild(d);
+}
+function ui(){
+  document.getElementById('counter').textContent=`${c} / ${T}`;
+  const b=document.getElementById('navBtn');
+  b.style.display=c===T?'none':'block';
+  b.textContent=c===1?'TAP TO BEGIN ✨':c===20?'FINAL SURPRISE 🎉':'NEXT ➤';
+  document.querySelectorAll('.pd').forEach((d,i)=>{
+    d.className='pd'; if(i+1<c)d.classList.add('done'); if(i+1===c)d.classList.add('on');
+  });
+}
+function go(n){
+  if(busy||n===c) return; busy=true;
+  const prev=document.getElementById(`s${c}`), next=document.getElementById(`s${n}`);
+  prev.classList.add('off');
+  setTimeout(()=>{
+    prev.classList.remove('on','off'); c=n;
+    next.classList.add('on'); ui(); confetti();
+    // Auto-start slideshow if pre-loaded photos exist
+    if(n===21 && MY_SLIDESHOW_PHOTOS.length > 0 && !ssStarted) {
+      setTimeout(()=>{ ssP=MY_SLIDESHOW_PHOTOS; startSS(); },600);
+    }
+    busy=false;
+  },450);
+}
+function next(){ if(c<T) go(c+1); }
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ') next();
+  if(e.key==='ArrowLeft'&&c>1) go(c-1);
+});
+
+// ── CONFETTI ──
+function confetti(){
+  for(let i=0;i<22;i++){
+    const cf=document.createElement('div'); cf.className='cf';
+    const z=Math.random()*10+5;
+    cf.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${Math.random()*2+2}s;animation-delay:${Math.random()*.6}s`;
+    document.body.appendChild(cf); setTimeout(()=>cf.remove(),4500);
+  }
+}
+
+// ── SLIDESHOW ──
+let ssP=[],ssI=0,ssT=null,ssR=false,ssStarted=false;
+const ssC=['💙 My Sunshine 💙','✨ Pure Magic ✨','🌟 Forever Memories 🌟','💎 My Precious Friend 💎','🌸 Beautiful Soul 🌸','👑 My Birthday Queen 👑','🌊 Ocean of Love 🌊','🌙 Our Story 🌙','💫 Always & Forever 💫','🎉 Happy Birthday! 🎉'];
+
+// Show hint based on whether pre-loaded photos exist
+window.addEventListener('load', ()=>{
+  if(MY_SLIDESHOW_PHOTOS.length > 0){
+    const hint = document.getElementById('ssHint');
+    hint.textContent = `✨ ${MY_SLIDESHOW_PHOTOS.length} photo${MY_SLIDESHOW_PHOTOS.length>1?'s':''} ready — tap the final card to play! 📸`;
+  }
+});
+
+function loadSS(inp){
+  const files=Array.from(inp.files).slice(0,10); ssP=[];
+  const grid=document.getElementById('ssGrid'); grid.innerHTML='';
+  Promise.all(files.map(f=>new Promise(res=>{const r=new FileReader();r.onload=e=>res(e.target.result);r.readAsDataURL(f);}))).then(srcs=>{
+    ssP=srcs;
+    srcs.forEach(src=>{const t=document.createElement('div');t.className='ssThumb';t.style.backgroundImage=`url('${src}')`;grid.appendChild(t);});
+    if(srcs.length) document.getElementById('ssPlayBtn').style.display='block';
+  });
+}
+
+function buildSS(){
+  const cnt=document.getElementById('ssSlides'); cnt.innerHTML='';
+  ssP.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='ssSlide'+(i===0?' on':'');
+    d.id=`ss${i}`; d.style.backgroundImage=`url('${s}')`;
+    const ov=document.createElement('div'); ov.className='ssOv'; d.appendChild(ov);
+    cnt.appendChild(d);
+  });
+}
+
+function startSS(){
+  ssStarted=true;
+  buildSS();
+  document.getElementById('ssUpload').style.display='none';
+  const ctrl=document.getElementById('ssCtrl'); ctrl.style.display='flex';
+  ssI=0; ssR=true; updateSS(); ssT=setInterval(ssNext,3500);
+}
+
+function resetSS(){
+  clearInterval(ssT); ssStarted=false; ssR=false; ssP=[];
+  document.getElementById('ssCtrl').style.display='none';
+  document.getElementById('ssUpload').style.display='flex';
+  document.getElementById('ssSlides').innerHTML='';
+  document.getElementById('ssGrid').innerHTML='';
+  document.getElementById('ssPlayBtn').style.display='none';
+  document.getElementById('ssHint').textContent='Add up to 10 photos for your slideshow 📸';
+}
+
+function updateSS(){
+  document.querySelectorAll('.ssSlide').forEach((s,i)=>s.classList.toggle('on',i===ssI));
+  document.getElementById('ssCnt').textContent=`${ssI+1} / ${ssP.length}`;
+  document.getElementById('ssCap').textContent=ssC[ssI%ssC.length];
+}
+function ssNext(){ ssI=(ssI+1)%ssP.length; updateSS(); }
+function ssPrev(){ ssI=(ssI-1+ssP.length)%ssP.length; updateSS(); }
+function ssToggle(){
+  ssR=!ssR; document.getElementById('ssPauseBtn').textContent=ssR?'⏸ Pause':'▶ Play';
+  ssR?(ssT=setInterval(ssNext,3500)):clearInterval(ssT);
+}
+
+ui();
+</script>
+</body>
+</html>
